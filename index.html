@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffe6f0,#fff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    width: 320px;
+}
+
+.banner img {
+    width: 220px;
+    height: auto;
+    border-radius: 12px;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    margin: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#yes-button { background: #28a745; }
+
+#no-button {
+    background: #ff4d6d;
+    position: fixed;
+}
+
+.message {
+    display: none;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="banner">
+<img id="banner" src="mid.gif" alt="banner">
+</div>
+
+<h2>Will you be my Valentine? ❤️</h2>
+
+<div class="buttons">
+<button id="yes-button">Yes</button>
+<button id="no-button">No</button>
+</div>
+
+<div class="message">
+💖 Yay! See you soon! 💖
+</div>
+
+</div>
+
+<script>
+const noMessages = [
+"No",
+"Are you sure?",
+"Really sure??",
+"Think again!",
+"Don't be cold!",
+"Please?",
+"Last chance!"
+];
+
+let i = 1;
+
+const noBtn = document.getElementById("no-button");
+const yesBtn = document.getElementById("yes-button");
+const banner = document.getElementById("banner");
+
+function moveNo() {
+    let maxX = window.innerWidth - noBtn.offsetWidth;
+    let maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+
+noBtn.addEventListener("click", () => {
+
+    // switch to sad/funny image
+    banner.src = "no.gif";
+
+    if (i < noMessages.length) {
+        noBtn.textContent = noMessages[i++];
+    } else {
+        alert(noMessages[i-1]);
+        i = 1;
+        noBtn.textContent = noMessages[0];
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+
+    // switch to happy/love image
+    banner.src = "yes.gif";
+
+    document.querySelector(".buttons").style.display = "none";
+    document.querySelector(".message").style.display = "block";
+});
+</script>
+
+</body>
+</html>
